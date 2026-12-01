@@ -35,7 +35,7 @@ def pievienot_ierakstu():
     """Parāda, kā nolasīt Entry, OptionMenu, Combobox un pārbaudīt ievadi."""
     nosaukums = ievade_nosaukums.get().strip()  # .strip() noņem liekās atstarpes
     tips = tips_var.get()                       # Nolasa OptionMenu (StringVar)
-    statuss = statuss_combobox.get()            # Nolasa ttk.Combobox
+    statuss = statuss_combobox.get().grid()            # Nolasa ttk.Combobox
 
     # Validācija ar messagebox.showerror
     if nosaukums == "":
@@ -194,7 +194,7 @@ tk.Button(
 tk.Button(
     pogu_ramis,
     text="Lambda poga",
-    bg="#1565c0",
+    bg="#1864b9",
     fg="white",
     font=("Arial", 10, "bold"),
     width=13,

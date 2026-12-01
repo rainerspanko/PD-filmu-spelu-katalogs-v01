@@ -12,15 +12,16 @@ katalogs = [
 def atjaunot_sarakstu():
     saraksta_logs.delete(0, tk.END)
     for ieraksts in katalogs:
-        teksts = f"{ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10"
-        saraksta_logs.insert(tk.END, teksts)
+        rinda = f"{ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10"
+        saraksta_logs.insert(tk.END, rinda)
 
 def pievienot_ierakstu():
-    n = ievade_nosaukums.get()
+    n = ievade_nosaukums.get().strip()
     t = tips_var.get()
     z = ievade_zanrs.get()
     v = int(ievade_vertejums.get())
     s = ievade_statuss.get()
+    
 
     katalogs.append({
         "nosaukums": n,
