@@ -3,11 +3,13 @@
 Vienkārša Python programma filmu un datorspēļu pierakstīšanai.
 
 ## Autors un variants
-- **Autors:** TODO (ieraksti savu vārdu, uzvārdu un klasi)
-- **Izvēlētais variants:** TODO (A - rich / B - tkinter)
+- **Autors:**  (Rainers Paņko 11.b)
+- **Izvēlētais variants:**  (B)
 
 ## Plānotie uzlabojumi
-- TODO: pievieno savas 2–3 plānotās funkcijas.
+- maksat_cena     Cenu atskirībā no vecuma un filmas
+  paradit _interfeisu     Parada visus pieejamos inputus
+  y=x                     Lineara funkcija.
 
 ## Kā palaist?
 TODO: pievieno īsu lietotāja ceļvedi.
