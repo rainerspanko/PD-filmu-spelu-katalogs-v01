@@ -1,9 +1,7 @@
-# ==============================================================================
-# FILMU UN SPĒĻU KATALOGS v0.2 (B variants - Tkinter)
-# ==============================================================================
 
 import tkinter as tk
 from tkinter import messagebox
+import random  # Pieslēdzam random moduli nejaušai izvēlei
 
 # --- 1. SĀKOTNĒJIE DATI ---
 katalogs = [
@@ -79,6 +77,25 @@ def dzest_izveleto():
     if messagebox.askyesno("Apstiprinājums", f"Vai tiešām vēlies izdzēst '{nosaukums}'?"):
         katalogs.pop(indekss)
         atjaunot_sarakstu()
+
+
+def ieteikt_sovakar():
+    """Izfiltrē tikai 'Plānots' ierakstus un iesaka vienu nejaušu."""
+    planotie = []
+    for ieraksts in katalogs:
+        if ieraksts["statuss"] == "Plānots":
+            planotie.append(ieraksts)
+
+    # Pārbaudām, vai plānoto saraksts nav tukšs (lai nenokristu ar IndexError!)
+    if not planotie:
+        messagebox.showinfo("Ieteikums", "Sarakstā nav neviena plānota ieraksta! Pievieno kādu ar statusu 'Plānots'.")
+        return
+
+    izvele = random.choice(planotie)
+    messagebox.showinfo(
+        "Ieteikums šovakaram",
+        f"Šovakar iesaku: {izvele['nosaukums']} ({izvele['tips']})!"
+    )
 
 
 # --- 3. GALVENĀ LOGA IESTATĪJUMI ---
@@ -159,9 +176,9 @@ tk.Button(
     bg="#2e7d32",
     fg="white",
     font=("Arial", 10, "bold"),
-    width=14,
+    width=12,
     command=pievienot_ierakstu
-).grid(row=0, column=0, padx=8)
+).grid(row=0, column=0, padx=6)
 
 tk.Button(
     pogu_ramis,
@@ -171,7 +188,17 @@ tk.Button(
     font=("Arial", 10, "bold"),
     width=14,
     command=dzest_izveleto
-).grid(row=0, column=1, padx=8)
+).grid(row=0, column=1, padx=6)
+
+tk.Button(
+    pogu_ramis,
+    text="Ko skatīties / spēlēt?",
+    bg="#1864b9",
+    fg="white",
+    font=("Arial", 10, "bold"),
+    width=20,
+    command=ieteikt_sovakar
+).grid(row=0, column=2, padx=6)
 
 
 # --- 8. SĀKUMA IELĀDE UN LOGA PALAIŠANA ---
